@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CrisisGrid — Volunteers</title>
+    <link rel="stylesheet" href="css/style.css?v=2">
+</head>
+<body>
+    <div id="site-header"></div>
+
+    <main>
+        <section>
+            <h2>Volunteer Management</h2>
+            <p>Manage volunteers and monitor their availability during emergency situations.</p>
+
+            <div class="cards volunteer-stats">
+                <div class="card">
+                    <h3>Total Volunteers</h3>
+                    <p id="totalVolunteers">6</p>
+                </div>
+                <div class="card">
+                    <h3>Available</h3>
+                    <p id="availableVolunteers">3</p>
+                </div>
+                <div class="card">
+                    <h3>On-Field</h3>
+                    <p id="onFieldVolunteers">3</p>
+                </div>
+                <div class="card">
+                    <h3>Inactive</h3>
+                    <p id="inactiveVolunteers">0</p>
+                </div>
+            </div>
+
+            <div class="add-volunteer-area">
+                <button type="button" id="addVolunteerBtn" class="add-volunteer-btn">+ Add Volunteer</button>
+            </div>
+
+            <form id="volunteerForm" class="volunteer-form hidden">
+                <h3>Add New Volunteer</h3>
+                <label for="volName">Full Name</label>
+                <input type="text" id="volName" placeholder="Enter volunteer name" required>
+
+                <label for="volRole">Role</label>
+                <input type="text" id="volRole" placeholder="Enter volunteer role" required>
+
+                <label for="volLocation">Location</label>
+                <input type="text" id="volLocation" placeholder="Enter location" required>
+
+                <label for="volStatus">Status</label>
+                <select id="volStatus" required>
+                    <option value="Available">Available</option>
+                    <option value="On-Field">On-Field</option>
+                    <option value="Inactive">Inactive</option>
+                </select>
+
+                <div class="form-buttons">
+                    <button type="submit" class="save-volunteer-btn">Save Volunteer</button>
+                    <button type="button" id="cancelVolunteerBtn" class="cancel-volunteer-btn">Cancel</button>
+                </div>
+            </form>
+        </section>
+
+        <section>
+            <h2>Volunteer List</h2>
+            <div class="cards" id="volunteerList">
+                <div class="card volunteer-card">
+                    <h3>Priya Patel</h3>
+                    <p>Role: Medical Support</p>
+                    <p>Location: Ahmedabad</p>
+                    <p>Status: <span class="status-available">Available</span></p>
+                </div>
+                <div class="card volunteer-card">
+                    <h3>Rahul Sharma</h3>
+                    <p>Role: Rescue Team</p>
+                    <p>Location: Surat</p>
+                    <p>Status: <span class="status-onfield">On-Field</span></p>
+                </div>
+                <div class="card volunteer-card">
+                    <h3>Neha Shah</h3>
+                    <p>Role: Food Distribution</p>
+                    <p>Location: Vadodara</p>
+                    <p>Status: <span class="status-available">Available</span></p>
+                </div>
+                <div class="card volunteer-card">
+                    <h3>Amit Verma</h3>
+                    <p>Role: Rescue Support</p>
+                    <p>Location: Rajkot</p>
+                    <p>Status: <span class="status-onfield">On-Field</span></p>
+                </div>
+                <div class="card volunteer-card">
+                    <h3>Kajal Mehta</h3>
+                    <p>Role: First Aid</p>
+                    <p>Location: Ahmedabad</p>
+                    <p>Status: <span class="status-available">Available</span></p>
+                </div>
+                <div class="card volunteer-card">
+                    <h3>Rohit Singh</h3>
+                    <p>Role: Emergency Support</p>
+                    <p>Location: Gandhinagar</p>
+                    <p>Status: <span class="status-onfield">On-Field</span></p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Volunteer Responsibilities</h2>
+            <div class="cards">
+                <div class="card">
+                    <h3>Rescue Operations</h3>
+                    <p>Help people during floods, fires and other disasters.</p>
+                </div>
+                <div class="card">
+                    <h3>Medical Assistance</h3>
+                    <p>Provide first aid and emergency medical support.</p>
+                </div>
+                <div class="card">
+                    <h3>Food Distribution</h3>
+                    <p>Distribute food, water and essential supplies.</p>
+                </div>
+                <div class="card">
+                    <h3>Shelter Management</h3>
+                    <p>Assist people in emergency shelters.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="site-footer"></div>
+    <script src="js/common.js?v=2"></script>
+    <script src="js/volunteers.js?v=2"></script>
+</body>
+</html>

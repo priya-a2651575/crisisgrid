@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CrisisGrid — Incidents</title>
+    <link rel="stylesheet" href="css/style.css?v=2">
+</head>
+<body>
+    <div id="site-header"></div>
+
+    <main>
+        <section>
+            <h2>Incident Management</h2>
+            <p>Monitor and manage emergency incidents across regions.</p>
+            <div class="cards">
+                <div class="card">
+                    <h3>Total Incidents</h3>
+                    <p id="incidentCount">04</p>
+                </div>
+                <div class="card">
+                    <h3>High Priority</h3>
+                    <p>02</p>
+                </div>
+                <div class="card">
+                    <h3>Resolved</h3>
+                    <p>01</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Reported Incidents</h2>
+            <div id="incidentList">
+                <div class="item">
+                    <h3>Flood Alert</h3>
+                    <p>Location: Ahmedabad</p>
+                    <p class="high">Priority: High</p>
+                    <p>Status: Active</p>
+                </div>
+                <div class="item">
+                    <h3>Fire Emergency</h3>
+                    <p>Location: Surat</p>
+                    <p class="medium">Priority: Medium</p>
+                    <p>Status: Under Control</p>
+                </div>
+                <div class="item">
+                    <h3>Road Accident</h3>
+                    <p>Location: Vadodara</p>
+                    <p class="high">Priority: High</p>
+                    <p>Status: Team Assigned</p>
+                </div>
+                <div class="item">
+                    <h3>Building Damage</h3>
+                    <p>Location: Rajkot</p>
+                    <p class="low">Priority: Low</p>
+                    <p>Status: Resolved</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Report New Incident</h2>
+            <p>Use the quick form below or open the full report page for more details.</p>
+            <div class="form-actions">
+                <button type="button" onclick="reportIncident()">Quick Report</button>
+                <a class="btn" href="report.html" style="text-decoration:none;display:inline-block;">Full Report Form</a>
+            </div>
+        </section>
+    </main>
+
+    <div id="site-footer"></div>
+    <script src="js/common.js?v=2"></script>
+    <script src="js/script.js?v=2"></script>
+</body>
+</html>
