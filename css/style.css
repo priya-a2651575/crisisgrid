@@ -430,6 +430,102 @@ button:hover,
 }
 
 /* =========================
+   MAP (Leaflet / OSM)
+========================= */
+.shelter-map {
+    width: 100%;
+    height: 420px;
+    border-radius: 12px;
+    border: 1px solid #d0d7de;
+    margin-top: 12px;
+    z-index: 1;
+    background: #e8eef3;
+}
+
+.map-search-bar {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+}
+
+.map-search-bar input {
+    flex: 1;
+    min-width: 200px;
+    padding: 12px 14px;
+    border: 1px solid #ccd5df;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.map-search-bar input:focus {
+    outline: none;
+    border-color: #466784;
+    box-shadow: 0 0 0 3px rgba(70, 103, 132, 0.15);
+}
+
+.map-search-results {
+    background: #ffffff;
+    border: 1px solid #d0d7de;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    max-height: 220px;
+    overflow-y: auto;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.map-search-item {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    color: #243b53;
+    border: none;
+    border-bottom: 1px solid #eef2f6;
+    border-radius: 0;
+    padding: 12px 14px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.map-search-item:hover {
+    background: #f0f5f9;
+    transform: none;
+}
+
+.map-search-item:last-child {
+    border-bottom: none;
+}
+
+.map-search-loading,
+.map-search-empty {
+    padding: 12px 14px;
+    color: #526477;
+    font-size: 14px;
+}
+
+.map-hint {
+    margin-top: 10px;
+    font-size: 13px;
+    color: #526477;
+}
+
+.map-hint-ok {
+    color: #2e7d32 !important;
+    font-weight: 600;
+}
+
+.map-hint-warn {
+    color: #e69520 !important;
+}
+
+.coords {
+    font-size: 12px !important;
+    color: #6c7a89 !important;
+}
+
+/* =========================
    UTILITY
 ========================= */
 .hidden {
@@ -520,5 +616,17 @@ button:hover,
     .form-buttons button,
     .form-actions button {
         flex: 1;
+    }
+
+    .shelter-map {
+        height: 300px;
+    }
+
+    .map-search-bar {
+        flex-direction: column;
+    }
+
+    .map-search-bar .btn {
+        width: 100%;
     }
 }

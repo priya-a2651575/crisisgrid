@@ -4,7 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CrisisGrid — Shelters</title>
-    <link rel="stylesheet" href="css/style.css?v=2">
+    <link rel="stylesheet" href="css/style.css?v=3">
+    <!-- Free map: Leaflet + OpenStreetMap -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 </head>
 <body>
     <div id="site-header"></div>
@@ -12,63 +15,121 @@
     <main>
         <section>
             <h2>Shelter Overview</h2>
-            <p>Manage emergency shelters and accommodation for affected people.</p>
+            <p>Manage emergency shelters and pick exact locations on the map.</p>
             <div class="cards">
                 <div class="card">
                     <h3>Total Shelters</h3>
-                    <p>05</p>
+                    <p id="statTotalShelters">05</p>
                 </div>
                 <div class="card">
                     <h3>Open Shelters</h3>
-                    <p>04</p>
+                    <p id="statOpenShelters">04</p>
                 </div>
                 <div class="card">
                     <h3>Total Capacity</h3>
-                    <p>500</p>
+                    <p id="statTotalCapacity">500</p>
                 </div>
                 <div class="card">
                     <h3>Available Beds</h3>
-                    <p>180</p>
+                    <p id="statAvailableBeds">180</p>
                 </div>
             </div>
         </section>
 
+        <!-- Map: search + view all shelters -->
+        <section>
+            <h2>Shelter Map</h2>
+            <p>Search a place or click the map to set a location when adding a shelter.</p>
+
+            <div class="map-search-bar">
+                <input type="text" id="mapSearchInput" placeholder="Search location (e.g. Ahmedabad, Surat, hospital name)..." autocomplete="off">
+                <button type="button" id="mapSearchBtn" class="btn">Search</button>
+            </div>
+            <div id="mapSearchResults" class="map-search-results hidden"></div>
+
+            <div id="shelterMap" class="shelter-map" role="application" aria-label="Shelter location map"></div>
+            <p class="map-hint">Click on the map to place a marker for a new shelter. Use search to jump to a place.</p>
+        </section>
+
+        <!-- Add Shelter -->
+        <section>
+            <h2>Add Shelter</h2>
+            <div class="add-volunteer-area">
+                <button type="button" id="addShelterBtn" class="add-volunteer-btn">+ Add Shelter</button>
+            </div>
+
+            <form id="shelterForm" class="volunteer-form hidden">
+                <h3>New Shelter Details</h3>
+
+                <label for="shelterName">Shelter Name</label>
+                <input type="text" id="shelterName" placeholder="e.g. Community Hall" required>
+
+                <label for="shelterCapacity">Capacity (people)</label>
+                <input type="number" id="shelterCapacity" min="1" placeholder="e.g. 100" required>
+
+                <label for="shelterBeds">Available Beds</label>
+                <input type="number" id="shelterBeds" min="0" placeholder="e.g. 40" required>
+
+                <label for="shelterStatus">Status</label>
+                <select id="shelterStatus" required>
+                    <option value="Open">Open</option>
+                    <option value="Full">Full</option>
+                    <option value="Closed">Closed</option>
+                </select>
+
+                <label for="shelterAddress">Location (from map)</label>
+                <input type="text" id="shelterAddress" placeholder="Click map or search to set location" required readonly>
+
+                <input type="hidden" id="shelterLat">
+                <input type="hidden" id="shelterLng">
+
+                <p class="map-hint" id="locationStatus">No location selected yet. Search or click the map above.</p>
+
+                <div class="form-buttons">
+                    <button type="submit" class="save-volunteer-btn">Save Shelter</button>
+                    <button type="button" id="cancelShelterBtn" class="cancel-volunteer-btn">Cancel</button>
+                </div>
+            </form>
+        </section>
+
         <section>
             <h2>Available Shelters</h2>
-            <div class="item">
-                <h3>Community Hall</h3>
-                <p>Location: Ahmedabad</p>
-                <p>Capacity: 100 People</p>
-                <p>Available Beds: 40</p>
-                <p class="high">Status: Open</p>
-            </div>
-            <div class="item">
-                <h3>Relief Center</h3>
-                <p>Location: Surat</p>
-                <p>Capacity: 150 People</p>
-                <p>Available Beds: 60</p>
-                <p class="high">Status: Open</p>
-            </div>
-            <div class="item">
-                <h3>School Shelter</h3>
-                <p>Location: Vadodara</p>
-                <p>Capacity: 80 People</p>
-                <p>Available Beds: 25</p>
-                <p class="high">Status: Open</p>
-            </div>
-            <div class="item">
-                <h3>Emergency Camp</h3>
-                <p>Location: Rajkot</p>
-                <p>Capacity: 120 People</p>
-                <p>Available Beds: 55</p>
-                <p class="high">Status: Open</p>
-            </div>
-            <div class="item">
-                <h3>City Shelter</h3>
-                <p>Location: Gandhinagar</p>
-                <p>Capacity: 50 People</p>
-                <p>Available Beds: 0</p>
-                <p class="medium">Status: Full</p>
+            <div id="shelterList">
+                <div class="item" data-default="1" data-lat="23.0225" data-lng="72.5714">
+                    <h3>Community Hall</h3>
+                    <p>Location: Ahmedabad</p>
+                    <p>Capacity: 100 People</p>
+                    <p>Available Beds: 40</p>
+                    <p class="high">Status: Open</p>
+                </div>
+                <div class="item" data-default="1" data-lat="21.1702" data-lng="72.8311">
+                    <h3>Relief Center</h3>
+                    <p>Location: Surat</p>
+                    <p>Capacity: 150 People</p>
+                    <p>Available Beds: 60</p>
+                    <p class="high">Status: Open</p>
+                </div>
+                <div class="item" data-default="1" data-lat="22.3072" data-lng="73.1812">
+                    <h3>School Shelter</h3>
+                    <p>Location: Vadodara</p>
+                    <p>Capacity: 80 People</p>
+                    <p>Available Beds: 25</p>
+                    <p class="high">Status: Open</p>
+                </div>
+                <div class="item" data-default="1" data-lat="22.3039" data-lng="70.8022">
+                    <h3>Emergency Camp</h3>
+                    <p>Location: Rajkot</p>
+                    <p>Capacity: 120 People</p>
+                    <p>Available Beds: 55</p>
+                    <p class="high">Status: Open</p>
+                </div>
+                <div class="item" data-default="1" data-lat="23.2156" data-lng="72.6369">
+                    <h3>City Shelter</h3>
+                    <p>Location: Gandhinagar</p>
+                    <p>Capacity: 50 People</p>
+                    <p>Available Beds: 0</p>
+                    <p class="medium">Status: Full</p>
+                </div>
             </div>
         </section>
 
@@ -96,6 +157,9 @@
     </main>
 
     <div id="site-footer"></div>
-    <script src="js/common.js?v=2"></script>
+    <script src="js/common.js?v=3"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="js/shelters.js?v=3"></script>
 </body>
 </html>
